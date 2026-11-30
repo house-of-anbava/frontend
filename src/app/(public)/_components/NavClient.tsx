@@ -8,6 +8,7 @@ import { Logo } from "@/ui/brand/Logo";
 import { WhatsAppIcon } from "@/ui/brand/icons";
 import { cn } from "@/lib/utils";
 import type { SiteSettings } from "@/services/site-settings";
+import { useSiteSettings } from "@/features/site-settings/api/site-settings.queries";
 
 interface NavClientProps {
   settings: SiteSettings;
@@ -20,7 +21,10 @@ const NAV_LINKS = [
   { label: "Contact", href: "#contact" },
 ] as const;
 
-export function NavClient({ settings }: NavClientProps) {
+export function NavClient({ settings: serverSettings }: NavClientProps) {
+  // Client-side fetch: visible in DevTools Network tab; falls back to SSR prop when backend is unreachable.
+  const { data: liveSettings } = useSiteSettings();
+  const settings = liveSettings ?? serverSettings;
   const [hidden, setHidden] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
@@ -121,9 +125,9 @@ export function NavClient({ settings }: NavClientProps) {
           </button>
 
           {/* WhatsApp CTA — desktop only */}
-          {settings.whatsapp && (
+          {settings.contact.whatsapp && (
             <a
-              href={`https://wa.me/${settings.whatsapp}`}
+              href={`https://wa.me/${settings.contact.whatsapp}`}
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Book via WhatsApp"
@@ -181,9 +185,9 @@ export function NavClient({ settings }: NavClientProps) {
               </li>
             ))}
           </ul>
-          {settings.whatsapp && (
+          {settings.contact.whatsapp && (
             <a
-              href={`https://wa.me/${settings.whatsapp}`}
+              href={`https://wa.me/${settings.contact.whatsapp}`}
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Book via WhatsApp"

@@ -1,13 +1,17 @@
+import type { Metadata } from "next";
 import Image from "next/image";
-import { buildMetadata } from "@/lib/seo";
 import { getSiteSettings } from "@/services/site-settings";
 import { heroContent, serviceChapters } from "@/content/home";
 import { ServiceChapter } from "./_components/ServiceChapter";
 import { InstagramIcon, WhatsAppIcon, EmailIcon } from "@/ui/brand/icons";
 
-export const metadata = buildMetadata({
-  description: "Wedding, commercial and studio photography and film - House of ANBAVA.",
-});
+export async function generateMetadata(): Promise<Metadata> {
+  const settings = await getSiteSettings();
+  return {
+    title: settings.brand.name,
+    description: `${settings.brand.tagline} — ${settings.brand.name}`,
+  };
+}
 
 export default async function HomePage() {
   const settings = await getSiteSettings();
@@ -73,13 +77,15 @@ export default async function HomePage() {
               >
                 {heroContent.cta}
               </a>
-              {settings.whatsapp && (
+              {settings.contact.whatsapp && (
                 <a
-                  href={`https://wa.me/${settings.whatsapp}`}
+                  href={`https://wa.me/${settings.contact.whatsapp}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="border-border bg-background/60 text-label text-foreground hover:bg-background focus-visible:ring-ring inline-flex items-center rounded-md border px-6 py-3 font-medium backdrop-blur-sm transition-colors duration-200 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"
+                  aria-label="Contact via WhatsApp"
+                  className="border-border bg-background/60 text-label text-foreground hover:bg-background focus-visible:ring-ring inline-flex items-center gap-2 rounded-md border px-6 py-3 font-medium backdrop-blur-sm transition-colors duration-200 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"
                 >
+                  <WhatsAppIcon size={18} />
                   WhatsApp Us
                 </a>
               )}
@@ -117,12 +123,12 @@ export default async function HomePage() {
           <h2 className="text-h2 text-foreground font-serif font-bold">About Us</h2>
           {/* DRAFT */}
           <p className="text-muted-foreground text-body mx-auto mt-4 max-w-xl">
-            House of ANBAVA is a creative studio dedicated to authentic visual storytelling.
+            {settings.brand.tagline}
           </p>
         </div>
       </section>
 
-      {/* ── Contact placeholder ──────────────────────────────────── */}
+      {/* ── Contact ──────────────────────────────────────────────── */}
       <section id="contact" aria-label="Contact" className="border-border border-t py-24">
         <div className="container mx-auto px-4 text-center md:px-6">
           <h2 className="text-h2 text-foreground font-serif font-bold">Get in Touch</h2>
@@ -130,18 +136,18 @@ export default async function HomePage() {
             Ready to work together? Reach out and let&apos;s create something extraordinary.
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-4">
-            {settings.email && (
+            {settings.contact.email && (
               <a
-                href={`mailto:${settings.email}`}
+                href={`mailto:${settings.contact.email}`}
                 className="bg-primary text-label text-primary-foreground hover:bg-accent focus-visible:ring-ring inline-flex items-center gap-2 rounded-md px-6 py-3 font-medium transition-colors duration-200 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"
               >
                 <EmailIcon size={18} />
                 Email Us
               </a>
             )}
-            {settings.whatsapp && (
+            {settings.contact.whatsapp && (
               <a
-                href={`https://wa.me/${settings.whatsapp}`}
+                href={`https://wa.me/${settings.contact.whatsapp}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Contact via WhatsApp"
@@ -151,12 +157,12 @@ export default async function HomePage() {
                 WhatsApp
               </a>
             )}
-            {settings.instagram && (
+            {settings.contact.instagram && (
               <a
-                href={`https://instagram.com/${settings.instagram}`}
+                href={`https://instagram.com/${settings.contact.instagram}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label={`Follow on Instagram @${settings.instagram}`}
+                aria-label={`Follow on Instagram @${settings.contact.instagram}`}
                 className="border-border text-label text-foreground hover:bg-muted focus-visible:ring-ring inline-flex items-center gap-2 rounded-md border px-6 py-3 font-medium transition-colors duration-200 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"
               >
                 <InstagramIcon size={18} />
@@ -164,6 +170,23 @@ export default async function HomePage() {
               </a>
             )}
           </div>
+          {/* Address / map — only when backend provides it */}
+          {settings.contact.address && (
+            <p className="text-muted-foreground text-body-sm mx-auto mt-6 max-w-xs">
+              {settings.contact.mapUrl ? (
+                <a
+                  href={settings.contact.mapUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-foreground underline transition-colors"
+                >
+                  {settings.contact.address}
+                </a>
+              ) : (
+                settings.contact.address
+              )}
+            </p>
+          )}
         </div>
       </section>
     </>

@@ -254,6 +254,64 @@ Required environment variables must be set at build time for `NEXT_PUBLIC_*` var
 
 ---
 
+## Site settings
+
+Site settings (brand, contact, social links, colour palette) are loaded at build
+time from the backend and cached for 60 seconds (ISR). The site never breaks when
+the API is unreachable — it falls back to the values in `src/content/site.ts`.
+
+### API shape
+
+```
+GET {NEXT_PUBLIC_API_URL}/web/site-settings
+→ 200 { success: true, settings: SiteSettings }
+```
+
+```ts
+SiteSettings = {
+  brand:   { name: string; tagline: string }
+  contact: { phone?, whatsapp?, email?, instagram?, address?, mapUrl? }
+  social:  { youtube?, facebook? }              // optional object
+  theme:   { light: ThemePalette; dark: ThemePalette }
+  updated_at?: string
+}
+
+ThemePalette = {   // all values must be #RRGGBB
+  background, surface, text, muted, border, primary, accent
+}
+```
+
+The full Zod schema lives in `src/services/site-settings.ts`.
+
+### Fallback behaviour
+
+On **any** failure (network error, timeout >3 s, non-2xx status, body that fails
+Zod validation), `getSiteSettings()` returns `fallbackSiteSettings` from
+`src/content/site.ts`. Nothing in the UI is conditional on a successful API call.
+
+### How colours are applied
+
+`buildThemeCss` (`src/lib/theme.ts`) maps the 7 theme tokens to all CSS custom
+properties declared in `globals.css`. The layout renders the resulting string as an
+inline `<style id="hoa-theme">` server-side — before `<body>` — so there is no
+colour flash on first load. If any token fails hex validation the whole palette is
+rejected and the fallback CSS variables from `globals.css` take effect.
+
+### Testing locally
+
+```bash
+# Start dev server — uses fallback when backend is not running
+pnpm dev
+
+# Point at a real backend
+NEXT_PUBLIC_API_URL=https://api.house-of-anbava.com pnpm dev
+
+# Force-revalidate the cached settings in a running Next.js instance
+# (requires a revalidation endpoint wired to revalidateTag("site-settings"))
+```
+
+---
+
 ## Adapting for your product
 
 See [STARTER_NOTES.md](./STARTER_NOTES.md) for a checklist of everything to change:
