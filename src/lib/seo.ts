@@ -10,9 +10,9 @@ interface BuildMetadataOptions {
 
 export function buildMetadata({
   title,
-  description = "Built on starter-frontend.",
+  description = "Wedding, commercial and studio photography and film — House of ANBAVA.",
   path = "",
-  image = "/og-image.png",
+  image = "/opengraph-image",
 }: BuildMetadataOptions = {}): Metadata {
   const siteName = env.NEXT_PUBLIC_SITE_NAME;
   const url = `${env.NEXT_PUBLIC_APP_URL}${path}`;

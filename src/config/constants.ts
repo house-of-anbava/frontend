@@ -1,2 +1,2 @@
-export const PRODUCT_NAME = "Starter App";
-export const STORAGE_PREFIX = "app.";
+export const PRODUCT_NAME = "House of ANBAVA";
+export const STORAGE_PREFIX = "hoa.";

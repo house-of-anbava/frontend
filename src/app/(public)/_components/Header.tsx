@@ -1,19 +1,7 @@
-import Link from "next/link";
-import { PRODUCT_NAME } from "@/config/constants";
+import { getSiteSettings } from "@/services/site-settings";
+import { NavClient } from "./NavClient";
 
-export function Header() {
-  return (
-    <header className="border-border bg-background/80 sticky top-0 z-[var(--z-sticky)] border-b backdrop-blur">
-      <div className="container mx-auto flex h-16 items-center justify-between px-4">
-        <Link href="/" className="text-foreground font-semibold">
-          {PRODUCT_NAME}
-        </Link>
-        <nav className="flex items-center gap-4">
-          <Link href="/items" className="text-muted-foreground hover:text-foreground text-sm">
-            Items
-          </Link>
-        </nav>
-      </div>
-    </header>
-  );
+export async function Header() {
+  const settings = await getSiteSettings();
+  return <NavClient settings={settings} />;
 }

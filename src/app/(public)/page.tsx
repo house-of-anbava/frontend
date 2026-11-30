@@ -1,20 +1,160 @@
-import Link from "next/link";
+import Image from "next/image";
 import { buildMetadata } from "@/lib/seo";
-import { PRODUCT_NAME } from "@/config/constants";
+import { getSiteSettings } from "@/services/site-settings";
+import { heroContent, serviceChapters } from "@/content/home";
+import { ServiceChapter } from "./_components/ServiceChapter";
 
-export const metadata = buildMetadata({ title: "Home" });
+export const metadata = buildMetadata({
+  description: "Wedding, commercial and studio photography and film — House of ANBAVA.",
+});
 
-export default function HomePage() {
+export default async function HomePage() {
+  const settings = await getSiteSettings();
+
   return (
-    <div className="container mx-auto px-4 py-24 text-center">
-      <h1 className="text-h1 mb-4 font-bold">{PRODUCT_NAME}</h1>
-      <p className="text-muted-foreground mb-8 text-lg">Your new product starts here.</p>
-      <Link
-        href="/items"
-        className="bg-primary text-primary-foreground hover:bg-primary/90 rounded-md px-6 py-3 text-sm font-medium"
+    <>
+      {/* ── Hero ─────────────────────────────────────────────────── */}
+      <section
+        aria-label="Hero"
+        className="relative flex min-h-[calc(100svh-4rem)] items-end overflow-hidden pb-16 md:pb-24"
       >
-        Browse items
-      </Link>
-    </div>
+        {/* Giant decorative HOA letters behind the image */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 z-0 flex items-center justify-center select-none"
+        >
+          <span className="text-decorative/25 dark:text-decorative/15 font-serif text-[32vw] leading-none font-black tracking-[0.1em]">
+            HOA
+          </span>
+        </div>
+
+        {/* Hero image */}
+        <div className="absolute inset-0 z-10">
+          <Image
+            src="/images/placeholders/wedding-hero.jpg"
+            alt="Wedding"
+            fill
+            priority
+            className="object-cover"
+            style={{ objectPosition: "50% 30%" }}
+            sizes="100vw"
+          />
+          {/* Gradient overlay — fades from transparent top to background bottom */}
+          <div
+            aria-hidden="true"
+            className="from-background via-background/40 absolute inset-0 bg-gradient-to-t to-transparent"
+          />
+        </div>
+
+        {/* Hero text content */}
+        <div className="relative z-20 container mx-auto px-4 md:px-6">
+          <div style={{ animation: "slideUp 0.8s 0.2s ease-out both" }}>
+            <h1
+              className="text-foreground font-serif leading-[1.1] font-bold whitespace-pre-line"
+              style={{ fontSize: "clamp(2.5rem, 7vw, 5rem)" }}
+            >
+              {heroContent.headline.split("\n")[0]}
+              <br />
+              <span className="text-primary">{heroContent.headline.split("\n")[1]}</span>
+            </h1>
+            <p className="text-muted-foreground text-body mt-4 max-w-md leading-relaxed">
+              {heroContent.subheadline}
+            </p>
+            <div className="mt-8 flex flex-wrap gap-4">
+              <a
+                href={heroContent.ctaHref}
+                className="bg-primary text-label text-primary-foreground hover:bg-accent focus-visible:ring-ring inline-flex items-center rounded-md px-6 py-3 font-medium transition-colors duration-200 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"
+              >
+                {heroContent.cta}
+              </a>
+              {settings.whatsapp && (
+                <a
+                  href={`https://wa.me/${settings.whatsapp}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="border-border bg-background/60 text-label text-foreground hover:bg-background focus-visible:ring-ring inline-flex items-center rounded-md border px-6 py-3 font-medium backdrop-blur-sm transition-colors duration-200 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"
+                >
+                  WhatsApp Us
+                </a>
+              )}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ── Services ─────────────────────────────────────────────── */}
+      <div id="services" aria-label="Our Services">
+        {serviceChapters.map((chapter, i) => (
+          <ServiceChapter
+            key={chapter.id}
+            chapter={chapter}
+            isLast={i === serviceChapters.length - 1}
+          />
+        ))}
+      </div>
+
+      {/* ── Portfolio placeholder ─────────────────────────────────── */}
+      <section
+        id="portfolio"
+        aria-label="Portfolio"
+        className="border-border border-t py-24 text-center"
+      >
+        <div className="container mx-auto px-4 md:px-6">
+          <h2 className="text-h2 text-foreground font-serif font-bold">Portfolio</h2>
+          <p className="text-muted-foreground text-body mt-4">Coming soon.</p>
+        </div>
+      </section>
+
+      {/* ── About placeholder ────────────────────────────────────── */}
+      <section id="about" aria-label="About" className="border-border bg-surface border-t py-24">
+        <div className="container mx-auto px-4 text-center md:px-6">
+          <h2 className="text-h2 text-foreground font-serif font-bold">About Us</h2>
+          {/* DRAFT */}
+          <p className="text-muted-foreground text-body mx-auto mt-4 max-w-xl">
+            House of ANBAVA is a creative studio dedicated to authentic visual storytelling.
+          </p>
+        </div>
+      </section>
+
+      {/* ── Contact placeholder ──────────────────────────────────── */}
+      <section id="contact" aria-label="Contact" className="border-border border-t py-24">
+        <div className="container mx-auto px-4 text-center md:px-6">
+          <h2 className="text-h2 text-foreground font-serif font-bold">Get in Touch</h2>
+          <p className="text-muted-foreground text-body mx-auto mt-4 max-w-md">
+            Ready to work together? Reach out and let&apos;s create something extraordinary.
+          </p>
+          <div className="mt-8 flex flex-wrap justify-center gap-4">
+            {settings.email && (
+              <a
+                href={`mailto:${settings.email}`}
+                className="bg-primary text-label text-primary-foreground hover:bg-accent focus-visible:ring-ring inline-flex items-center rounded-md px-6 py-3 font-medium transition-colors duration-200 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"
+              >
+                Email Us
+              </a>
+            )}
+            {settings.whatsapp && (
+              <a
+                href={`https://wa.me/${settings.whatsapp}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="border-border text-label text-foreground hover:bg-muted focus-visible:ring-ring inline-flex items-center rounded-md border px-6 py-3 font-medium transition-colors duration-200 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"
+              >
+                WhatsApp
+              </a>
+            )}
+            {settings.instagram && (
+              <a
+                href={`https://instagram.com/${settings.instagram}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="border-border text-label text-foreground hover:bg-muted focus-visible:ring-ring inline-flex items-center rounded-md border px-6 py-3 font-medium transition-colors duration-200 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"
+              >
+                Instagram
+              </a>
+            )}
+          </div>
+        </div>
+      </section>
+    </>
   );
 }
