@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Playfair_Display, Inter, Pinyon_Script } from "next/font/google";
+import { Playfair_Display, Inter, Dancing_Script } from "next/font/google";
 import { ThemeProvider } from "@/providers/ThemeProvider";
 import { env } from "@/config/env";
 import { Providers } from "./providers";
@@ -18,10 +18,12 @@ const inter = Inter({
   display: "swap",
 });
 
-const pinyon = Pinyon_Script({
+// Dancing Script 700 chosen over Pinyon Script: heavier stroke weight is legible
+// at header size (~20px), whereas Pinyon Script is too thin for display use.
+const dancing = Dancing_Script({
   variable: "--font-pinyon",
   subsets: ["latin"],
-  weight: "400",
+  weight: ["600", "700"],
   display: "swap",
 });
 
@@ -29,9 +31,9 @@ export const metadata: Metadata = {
   metadataBase: new URL(env.NEXT_PUBLIC_APP_URL),
   title: {
     default: "House of ANBAVA",
-    template: "%s — House of ANBAVA",
+    template: "%s - House of ANBAVA",
   },
-  description: "Wedding, commercial and studio photography and film — House of ANBAVA.",
+  description: "Wedding, commercial and studio photography and film - House of ANBAVA.",
   icons: {
     icon: "/favicon.svg",
     shortcut: "/favicon.svg",
@@ -42,7 +44,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html
       lang="en"
-      className={`${playfair.variable} ${inter.variable} ${pinyon.variable} h-full`}
+      className={`${playfair.variable} ${inter.variable} ${dancing.variable} h-full`}
       suppressHydrationWarning
     >
       <body

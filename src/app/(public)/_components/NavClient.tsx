@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useTheme } from "next-themes";
 import { Moon, Sun, Menu, X } from "lucide-react";
 import { Logo } from "@/ui/brand/Logo";
+import { WhatsAppIcon } from "@/ui/brand/icons";
 import { cn } from "@/lib/utils";
 import type { SiteSettings } from "@/services/site-settings";
 
@@ -76,7 +77,7 @@ export function NavClient({ settings }: NavClientProps) {
 
       <div className="container mx-auto flex h-16 items-center justify-between px-4 md:px-6">
         {/* Logo */}
-        <Link href="/" aria-label="House of ANBAVA — Home">
+        <Link href="/" aria-label="House of ANBAVA - Home">
           <Logo size="sm" />
         </Link>
 
@@ -125,13 +126,15 @@ export function NavClient({ settings }: NavClientProps) {
               href={`https://wa.me/${settings.whatsapp}`}
               target="_blank"
               rel="noopener noreferrer"
+              aria-label="Book via WhatsApp"
               className={cn(
-                "hidden items-center rounded-md md:inline-flex",
+                "hidden items-center gap-2 rounded-md md:inline-flex",
                 "bg-primary text-label text-primary-foreground px-4 py-2 font-medium",
                 "hover:bg-accent transition-colors duration-200",
                 "focus-visible:ring-ring focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none",
               )}
             >
+              <WhatsAppIcon size={16} />
               Book Now
             </a>
           )}
@@ -183,12 +186,14 @@ export function NavClient({ settings }: NavClientProps) {
               href={`https://wa.me/${settings.whatsapp}`}
               target="_blank"
               rel="noopener noreferrer"
+              aria-label="Book via WhatsApp"
               className={cn(
-                "mt-6 flex items-center justify-center rounded-md",
+                "mt-6 flex items-center justify-center gap-2 rounded-md",
                 "bg-primary text-label text-primary-foreground px-6 py-3 font-medium",
                 "focus-visible:ring-ring focus-visible:ring-2 focus-visible:outline-none",
               )}
             >
+              <WhatsAppIcon size={18} />
               Book Now
             </a>
           )}

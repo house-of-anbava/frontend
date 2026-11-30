@@ -3,9 +3,10 @@ import { buildMetadata } from "@/lib/seo";
 import { getSiteSettings } from "@/services/site-settings";
 import { heroContent, serviceChapters } from "@/content/home";
 import { ServiceChapter } from "./_components/ServiceChapter";
+import { InstagramIcon, WhatsAppIcon, EmailIcon } from "@/ui/brand/icons";
 
 export const metadata = buildMetadata({
-  description: "Wedding, commercial and studio photography and film — House of ANBAVA.",
+  description: "Wedding, commercial and studio photography and film - House of ANBAVA.",
 });
 
 export default async function HomePage() {
@@ -39,10 +40,15 @@ export default async function HomePage() {
             style={{ objectPosition: "50% 30%" }}
             sizes="100vw"
           />
-          {/* Gradient overlay — fades from transparent top to background bottom */}
+          {/* Soft gradient: strong at bottom for text legibility, fades out top */}
           <div
             aria-hidden="true"
-            className="from-background via-background/40 absolute inset-0 bg-gradient-to-t to-transparent"
+            className="from-background/95 via-background/35 absolute inset-0 bg-gradient-to-t to-transparent"
+          />
+          {/* Subtle vignette on sides */}
+          <div
+            aria-hidden="true"
+            className="from-background/30 absolute inset-0 bg-gradient-to-r via-transparent to-transparent"
           />
         </div>
 
@@ -127,8 +133,9 @@ export default async function HomePage() {
             {settings.email && (
               <a
                 href={`mailto:${settings.email}`}
-                className="bg-primary text-label text-primary-foreground hover:bg-accent focus-visible:ring-ring inline-flex items-center rounded-md px-6 py-3 font-medium transition-colors duration-200 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"
+                className="bg-primary text-label text-primary-foreground hover:bg-accent focus-visible:ring-ring inline-flex items-center gap-2 rounded-md px-6 py-3 font-medium transition-colors duration-200 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"
               >
+                <EmailIcon size={18} />
                 Email Us
               </a>
             )}
@@ -137,8 +144,10 @@ export default async function HomePage() {
                 href={`https://wa.me/${settings.whatsapp}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="border-border text-label text-foreground hover:bg-muted focus-visible:ring-ring inline-flex items-center rounded-md border px-6 py-3 font-medium transition-colors duration-200 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"
+                aria-label="Contact via WhatsApp"
+                className="border-border text-label text-foreground hover:bg-muted focus-visible:ring-ring inline-flex items-center gap-2 rounded-md border px-6 py-3 font-medium transition-colors duration-200 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"
               >
+                <WhatsAppIcon size={18} />
                 WhatsApp
               </a>
             )}
@@ -147,8 +156,10 @@ export default async function HomePage() {
                 href={`https://instagram.com/${settings.instagram}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="border-border text-label text-foreground hover:bg-muted focus-visible:ring-ring inline-flex items-center rounded-md border px-6 py-3 font-medium transition-colors duration-200 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"
+                aria-label={`Follow on Instagram @${settings.instagram}`}
+                className="border-border text-label text-foreground hover:bg-muted focus-visible:ring-ring inline-flex items-center gap-2 rounded-md border px-6 py-3 font-medium transition-colors duration-200 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"
               >
+                <InstagramIcon size={18} />
                 Instagram
               </a>
             )}

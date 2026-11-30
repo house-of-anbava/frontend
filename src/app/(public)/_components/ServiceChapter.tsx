@@ -81,7 +81,6 @@ export function ServiceChapter({ chapter, isLast = false }: ServiceChapterProps)
                   key={sub.title}
                   className="border-border/60 last:border-border/60 border-t last:border-b"
                 >
-                  {/* Desktop: hover to reveal image */}
                   <button
                     type="button"
                     className={cn(
@@ -109,19 +108,26 @@ export function ServiceChapter({ chapter, isLast = false }: ServiceChapterProps)
                     </span>
                   </button>
 
-                  {/* Mobile expand: image below the item */}
+                  {/* Mobile expand: arch-shaped image below the item */}
                   {expandedMobile === i && contentImages[sub.imageKey] && (
-                    <div className="mb-4 overflow-hidden rounded-sm md:hidden">
-                      <div className="relative h-48 w-full">
+                    <div className="mb-4 md:hidden">
+                      {/* Arch mask: rounded pill top, slight radius bottom */}
+                      <div
+                        className="ring-border/20 relative mx-auto w-48 overflow-hidden shadow-lg ring-1"
+                        style={{
+                          borderRadius: "9999px 9999px 1.5rem 1.5rem",
+                          aspectRatio: "2/3",
+                        }}
+                      >
                         <Image
                           src={contentImages[sub.imageKey].src}
                           alt={contentImages[sub.imageKey].alt}
                           fill
-                          className="object-cover"
+                          className="object-cover transition-transform duration-700 motion-reduce:transition-none"
                           style={{
                             objectPosition: contentImages[sub.imageKey].objectPosition,
                           }}
-                          sizes="(max-width: 768px) 100vw"
+                          sizes="(max-width: 768px) 50vw"
                         />
                       </div>
                     </div>
@@ -131,19 +137,38 @@ export function ServiceChapter({ chapter, isLast = false }: ServiceChapterProps)
             </ul>
           </div>
 
-          {/* Right: image preview — desktop only */}
-          <div className="bg-muted relative hidden aspect-[3/4] overflow-hidden rounded-sm md:block">
-            {activeImage && (
-              <Image
-                key={activeIndex}
-                src={activeImage.src}
-                alt={activeImage.alt}
-                fill
-                className="object-cover transition-opacity duration-500"
-                style={{ objectPosition: activeImage.objectPosition }}
-                sizes="(min-width: 768px) 50vw"
+          {/* Right: arch-shaped image preview — desktop only */}
+          <div className="hidden md:flex md:justify-center">
+            {/* Offset wrapper adds visual depth */}
+            <div className="relative">
+              {/* Decorative shadow layer offset behind the image */}
+              <div
+                aria-hidden="true"
+                className="bg-primary/20 absolute inset-0 translate-x-3 translate-y-3"
+                style={{ borderRadius: "9999px 9999px 1.5rem 1.5rem" }}
               />
-            )}
+              {/* Main arch mask */}
+              <div
+                className="ring-border/25 relative overflow-hidden shadow-2xl ring-1"
+                style={{
+                  borderRadius: "9999px 9999px 1.5rem 1.5rem",
+                  width: "clamp(240px, 28vw, 380px)",
+                  aspectRatio: "2/3",
+                }}
+              >
+                {activeImage && (
+                  <Image
+                    key={activeIndex}
+                    src={activeImage.src}
+                    alt={activeImage.alt}
+                    fill
+                    className="object-cover transition-all duration-700 ease-out hover:scale-105 motion-reduce:transition-none motion-reduce:hover:scale-100"
+                    style={{ objectPosition: activeImage.objectPosition }}
+                    sizes="(min-width: 768px) 30vw"
+                  />
+                )}
+              </div>
+            </div>
           </div>
         </div>
       </div>

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { getSiteSettings } from "@/services/site-settings";
 import { Logo } from "@/ui/brand/Logo";
+import { InstagramIcon, WhatsAppIcon, EmailIcon, PhoneIcon } from "@/ui/brand/icons";
 
 export async function Footer() {
   const settings = await getSiteSettings();
@@ -28,8 +29,9 @@ export async function Footer() {
                 <li>
                   <a
                     href={`tel:${settings.phone}`}
-                    className="text-muted-foreground hover:text-foreground text-body-sm transition-colors duration-200"
+                    className="text-muted-foreground hover:text-foreground text-body-sm flex items-center gap-2 transition-colors duration-200"
                   >
+                    <PhoneIcon size={16} />
                     {settings.phone}
                   </a>
                 </li>
@@ -38,8 +40,9 @@ export async function Footer() {
                 <li>
                   <a
                     href={`mailto:${settings.email}`}
-                    className="text-muted-foreground hover:text-foreground text-body-sm break-all transition-colors duration-200"
+                    className="text-muted-foreground hover:text-foreground text-body-sm flex items-center gap-2 break-all transition-colors duration-200"
                   >
+                    <EmailIcon size={16} />
                     {settings.email}
                   </a>
                 </li>
@@ -50,8 +53,9 @@ export async function Footer() {
                     href={`https://wa.me/${settings.whatsapp}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-muted-foreground hover:text-foreground text-body-sm transition-colors duration-200"
+                    className="text-muted-foreground hover:text-foreground text-body-sm flex items-center gap-2 transition-colors duration-200"
                   >
+                    <WhatsAppIcon size={16} />
                     WhatsApp
                   </a>
                 </li>
@@ -67,10 +71,10 @@ export async function Footer() {
                 href={`https://instagram.com/${settings.instagram}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-muted-foreground hover:text-foreground text-body-sm transition-colors duration-200"
+                className="text-muted-foreground hover:text-foreground text-body-sm flex items-center gap-2 transition-colors duration-200"
                 aria-label={`Follow us on Instagram: @${settings.instagram}`}
               >
-                Instagram
+                <InstagramIcon size={16} />@{settings.instagram}
               </a>
             )}
           </div>
